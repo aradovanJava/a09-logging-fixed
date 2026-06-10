@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head><meta charset="UTF-8"/><title>A09 Logging (ispravljeno)</title>
+<style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color:#1c1c1c; }
+    nav { display:flex; gap:14px; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:20px; }
+    nav a { color:#1d7a46; text-decoration:none; font-weight:600; font-size:.9rem; }
+    h1 { font-size:1.4rem; }
+    label { display:block; margin:10px 0 4px; font-weight:600; }
+    input { padding:9px; border:1px solid #ccc; border-radius:8px; width:60%; }
+    button { margin-top:14px; padding:10px 16px; border:0; border-radius:8px; background:#1d7a46; color:#fff; cursor:pointer; }
+    .res { margin-top:14px; padding:12px; background:#eef7f0; border-radius:8px; }
+    .err { margin-top:14px; padding:12px; background:#fdecea; border:1px solid #f5c2bd; border-radius:8px; color:#a3262f; }
+    .good { margin-top:16px; background:#eef7f0; border:1px solid #bfe0cb; border-radius:8px; padding:12px; font-size:.86rem; color:#1d7a46; }
+    code { background:#f0f0f0; padding:2px 6px; border-radius:4px; }
+    pre { background:#2b2b2b; color:#d6e9c6; padding:14px; border-radius:8px; overflow:auto; font-size:.82rem; white-space:pre-wrap; }
+</style></head>
+<body>
+<nav>
+    <a th:href="@{/}">Početna</a>
+    <a th:href="@{/login}">Prijava</a>
+    <a th:href="@{/transfer}">Prijenos novca</a>
+    <a th:href="@{/logs}">Log pregled</a>
+</nav>
+<h1>A09:2025 Security Logging &amp; Alerting Failures — <span style="color:#1d7a46">ispravljena verzija</span></h1>
+<p>Sada se svaki sigurnosni događaj bilježi s kontekstom, bez osjetljivih podataka, a sumnjivo
+ponašanje diže <b>alarm</b>. Otvori <b>Log pregled</b> i usporedi s ranjivom verzijom.</p>
+<ul>
+    <li><b>Prijava</b> — i uspjeh i neuspjeh se logiraju (bez lozinke); nakon 5 neuspjeha → ALERT.</li>
+    <li><b>Prijenos novca</b> — audit trag s maskiranim primateljem.</li>
+    <li>Honeytoken nalog <code>root_backup</code> — svaki pokušaj odmah diže alarm.</li>
+</ul>
+<div class="good">Princip: bez traga nema detekcije. Logiraj sve, maskiraj osjetljivo, alarmiraj na prag.</div>
+</body>
+</html>
